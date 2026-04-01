@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Conference Management Website</title>
+
+<style>
+
+
+
+    /* ================= SPLASH SCREEN STYLE ================= */
+#splashScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #003366;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+}
+
+#splashScreen img {
+    width: 300px;
+    animation: zoomFade 2s ease-in-out;
+}
+
+@keyframes zoomFade {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Hero section wrapper */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;  
+    flex-direction: column;           
+    justify-content: center;    
+    align-items: center;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+/* Gradient layer behind slider */
+.hero-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    z-index: 0;  /* behind everything */
+}
+
+/* Slides should appear above gradient */
+.home-slider {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 450px; 
+    margin: 20px 0;
+    z-index: 5; 
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    background: #ffffff;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    padding: 15px; /* Slightly tighter padding */
+}
+
+/* Slide images */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    z-index : 21;   /* above gradient */
+    animation : slideShow 12s infinite;
+}
+
+.slide:nth-child(1){ animation-delay: 0s; }
+.slide:nth-child(2){ animation-delay: 4s; }
+.slide:nth-child(3){ animation-delay: 8s; }
+
+@keyframes slideShow {
+    0% { opacity: 0; transform: scale(0.95); }
+    5% { opacity: 1; transform: scale(1); }
+    30% { opacity: 1; transform: scale(1); }
+    38% { opacity: 0; transform: scale(1.05); }
+    100% { opacity: 0; }
+}
+/* Text content on top */
+.hero-content {
+    position: relative;
+    margin-top: 20px;
+    bottom: 10%;              /* Positions text near the bottom of the hero */
+    width: 100%;
+    z-index: 30;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+@keyframes slideUp {
+    from { transform: translateY(100px); opacity:0; }
+    to { transform: translateY(0); opacity:1; }
+}
+
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: #000;
+    transition: all 0.3s ease;
+}
+body.dark {
+    background: #121212 !important;
+    color: #e0e0e0 !important;
+    background: linear-gradient(-45deg, #050b18, #001f3f, #1a1a2e, #16213e) !important;
+    background-size: 400% 400% !important;
+    animation: gradientBG 10s ease infinite !important;
+    color: #e0e0e0 !important;
+}
+
+
+/* Hero section and gradient */
+body.dark .hero-bg {
+    
+  background: linear-gradient(-45deg, #0d0d0d, #1a1a1a, #333, #444);
+  background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite; /* Keep the animation running */
+    z-index: 0;
+    opacity: 1; /* Ensure it stays visible */
+}
+
+body.dark .container {
+    background: rgba(30, 30, 30, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    color: #ffffff !important; /* Forces labels to be white */
+}
+body.dark input[type="text"],
+body.dark input[type="email"],
+body.dark input[type="password"],
+body.dark select,
+body.dark textarea {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+    border: 1px solid #444 !important;
+}
+body.dark label {
+    color: #ffffff !important;
+}
+
+/* Fix dropdown arrow and options for some browsers */
+body.dark option {
+    background: #2b2b2b;
+    color: white;
+}
+body.dark section#register, 
+body.dark section#login, 
+body.dark section#contact {
+    color: #ffffff !important;
+}
+
+/* Slider container */
+body.dark .home-slider {
+    background: rgba(30, 30, 30, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Text and sections */
+body.dark section {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Tables */
+body.dark table, body.dark th, body.dark td {
+    border-color: #444 !important;
+    color: #fff;
+}
+
+/* Admin cards */
+body.dark .admin-card {
+    background: #2a2a2a !important;
+    color: #fff;
+    box-shadow: 0 0 8px #000;
+}
+
+/* Footer */
+body.dark footer {
+    background-color: #0d0d0d !important;
+    color: #fff;
+}
+
+.content-img {
+    transition: 0.4s;
+}
+
+.content-img:hover {
+    transform: scale(1.1);
+}
+
+.notification-panel {
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {opacity:0; transform: translateY(-10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+.btn-primary {
+    background: #003366;
+    box-shadow: 0 0 10px #003366;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 20px #00ccff;
+}
+
+
+
+/* Smooth zoom animation */
+@keyframes zoomMove {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.2);
+    }
+}
+
+
+.notification-container{
+    position: relative;
+}
+
+.bell{
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#count{
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 7px;
+    font-size: 12px;
+}
+
+.notification-panel{
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: white;
+    width: 250px;
+    border: 1px solid #ccc;
+    display: none;
+}
+
+.notification-panel ul{
+    list-style: none;
+    padding: 10px;
+}
+
+.notification-panel li{
+    padding: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+
+/* ================= STICKY NAV BAR ================= */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+/* ================= PAGE FADE-IN ================= */
+
+#home {
+    opacity: 1;
+    position : relative
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* ================= NAV LOGO ALIGNMENT ================= */
+nav img {
+    height: 40px;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+#mainContent {
+    display: block;
+}
+
+
+/* Nav bar logo background */
+nav {
+   
+    background-color: #003366;
+}
+/* ================= BASIC PAGE STYLE ================= */
+body {
+    font-family: Arial, sans-serif;
+    background-color: lavender;
+    margin: 0;
+}
+
+/* ================= NAVIGATION BAR ================= */
+nav {
+    position: sticky;
+    top: 40px;
+    background-color: #003366;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: yellow;
+    text-decoration: underline;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar a{
+    display:block;
+    margin:10px 0;
+    color:#003366;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.sidebar{
+    width:200px;
+    background-color:#dde6f0;
+    padding:20px;
+    position:fixed;
+    top:120px;
+    left:0;
+    height:100%;
+}
+
+.sidebar a:hover{
+background:#003366;
+color:white;
+padding-left:10px;
+transition:0.3s;
+}
+/* ================= MAIN CONTENT ================= */
+section {
+    margin-left: 0;
+    padding: 40px 20px;
+}
+
+#home {
+    background: transparent;   /* IMPORTANT */
+    min-height: 100vh;
+    text-align: center;
+}
+
+
+
+.logo {
+    width: 300px;
+    display: block;
+    margin: auto;
+    border-radius: 10px;
+}
+
+.content-img {
+    width: 90%;
+    max-width: 800px;
+    margin: 15px auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* ================= FORM CONTAINER ================= */
+.container {
+    width: 550px;
+    margin: auto;
+    background: linear-gradient(to bottom, #ffffff, #ffe6ee);
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px solid black;
+    box-shadow: 0 0 10px gray;
+}
+
+/* ================= FORM FIELDS ================= */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 12px 0;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+}
+
+/* ================= BUTTONS ================= */
+.btn-primary {
+    background-color: #003366;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: gray;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #003366;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #003366;
+    color: white;
+}
+
+/* ================= ADMIN DASHBOARD ================= */
+.admin-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-card {
+    background: white;
+    padding: 20px;
+    width: 250px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 8px gray;
+}
+.admin-card {
+    transition: 0.4s;
+}
+
+.admin-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ================= FOOTER ================= */
+footer {
+     background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ================= NOTIFICATION BAR ================= */
+
+.notification-container{
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 2000;
+}
+
+.notification-panel{
+    position: absolute;
+    right: 0;
+    top: 35px;
+    background: white;
+    width: 250px;
+    border: 1px solid #ccc;
+    display: none;
+    box-shadow: 0 0 10px gray;
+}
+
+.notification-bar {
+    background-color: #ffcc00;
+    color: #003366;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+.notification-bar a {
+    color: #003366;
+    text-decoration: underline;
+}
+
+body::before {
+    content: "";
+    display: block;
+    height: 60px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+    section { margin-left: 0; }
+    .container { width: 90%; }
+    .admin-cards { justify-content: center; }
+    .logo { width: 200px; }
+}
+
+.dark {
+    background: #121212;
+    color: white;
+}
+
+.dark section {
+    background: #1e1e1e;
+}
+
+#eventTitle{
+width:250px;
+padding:8px;
+margin:10px 10px 10px 0;
+}
+
+#events button{
+padding:8px 15px;
+background:#003366;
+color:white;
+border:none;
+border-radius:4px;
+}
+
+.chat-box {
+    width: 90%;
+    max-width: 600px;
+    height: 300px;
+    margin: auto;
+    border: 1px solid #ccc;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+
+.message {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 8px;
+}
+
+.user {
+    background: #003366;
+    color: white;
+    text-align: right;
+}
+
+.bot {
+    background: #e0e0e0;
+}
+
+.certificate-box {
+    width: 80%;
+    margin: 30px auto;
+    padding: 30px;
+    border: 5px solid #003366;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.certificate-box h1 {
+    color: #003366;
+}
+
+.certificate-box h2 {
+    color: darkred;
+}
+
+#certificatePreview {
+    background: white !important;
+}
+
+#certificate {
+    display: none;
+    background: white;
+    min-height: 100vh;
+    position: relative;
+    z-index: 5;
+}
+
+#certificate {
+    border: 5px solid red;
+}
+
+
+/* ================= DARK MODE ================= */
+body.dark {
+    background: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+  <!-- ================= SPLASH SCREEN ================= -->
+<div id="splashScreen">
+    <img src="conference.png" alt="Conference Logo">
+</div> 
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<div class="notification-bar">
+📢 International Tech Conference 2026 | March 15–16 | Chennai
+</div>
+
+<div id="particles-js"></div>
+
+<section id="home" class = "hero">
+           <div class="hero-bg"></div>
+        <h1 id="typing"></h1>
+    <h1>Welcome to International Tech Conference</h1>
+   <div class="home-slider" >
+      <img src="conference.png" class="slide">
+      <img src = "conference1.png" class = "slide">
+      <img src = "conference2.png" class = "slide">
+    </div>
+    <div class="hero-content">
+    <p>Join experts, developers, and researchers from around the world.</p>
+    </div>
+   </section>
+
+<nav>
+
+    <a href="#home">Home</a>
+    <a href="#audio">Audio</a>
+    <a href="#images">Images</a>
+    <a href="#video">Video</a>
+    <a href="#speakers">Speakers</a>
+    <a href="#events">Events</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#register">Register</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin">Admin</a>
+    <a href="#login">Login</a>
+</nav>
+
+<div class="notification-container">
+
+    <div class="bell" onclick="toggleNotifications()">
+        🔔
+        <span id="count">0</span>
+    </div>
+
+    <button onclick="addNotification()">Simulate Notification</button>
+
+    <div class="notification-panel" id="notificationPanel">
+        <h4>Notifications</h4>
+        <ul id="notificationList"></ul>
+    </div>
+
+    </div>
+
+
+
+
+<section id="about">
+
+<h2>About the Conference</h2>
+
+<p>
+The International Tech Conference 2026 brings together researchers,
+developers, and industry leaders to discuss innovations in
+Artificial Intelligence, Web Development, Cloud Computing,
+and Cyber Security.
+</p>
+
+<p>
+Participants can attend keynote speeches, technical workshops,
+networking sessions, and live demonstrations of emerging technologies.
+</p>
+
+</section>
+
+
+
+
+<!-- ================= CONFERENCE DETAILS ================= -->
+<section id="conference-details">
+    <h2>International Tech Conference 2026</h2>
+    <p><strong>Date:</strong> March 15–16, 2026</p>
+    <p><strong>Venue:</strong> Chennai Trade Centre, Tamil Nadu</p>
+    <p><strong>Organized By:</strong> National Technology Forum</p>
+    <p><strong>Topics Covered:</strong></p>
+    <ul>
+        <li>Artificial Intelligence</li>
+        <li>Web Development</li>
+        <li>Cloud Computing</li>
+        <li>Cyber Security</li>
+    </ul>
+    <p>
+        This conference brings together industry experts, researchers, and students
+        to share knowledge, innovations, and real-world applications of modern technologies.
+    </p>
+</section>
+
+<!-- ================= AUDIO ================= -->
+<section id="audio">
+    <h2>Conference Introduction Audio</h2>
+    <audio controls>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+</section>
+
+<!-- ================= IMAGES ================= -->
+<section id="images">
+    <h2>Conference Features</h2>
+    <img src="image 1.png" class="content-img">
+    <img src="image2.jpg" class="content-img">
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section id="video">
+    <h2>Conference Management Video</h2>
+    <video controls width="80%">
+        <source src="conference management video.mp4" type="video/mp4">
+    </video>
+</section>
+
+<section id="events">
+<h2>Events</h2>
+
+<h3>Add New Event</h3>
+
+<input type="text" id="eventName" placeholder="Event Name">
+<input type="text" id="eventTime" placeholder="Time">
+<input type="text" id="speakerName" placeholder="Speaker">
+ 
+<button onclick="addEvent()">Add Event</button>
+
+
+<table id="eventTable">
+<tr><th>Event</th><th>Speaker</th><th>Time</th></tr>
+<tr><td>AI Innovations</td><td>Dr. Arun</td><td>10:00 AM</td></tr>
+<tr><td>Web Trends</td><td>Ms. Priya</td><td>12:00 PM</td></tr>
+<th>Action</th>
+</table>
+
+</section>
+
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+
+<!-- ================= REGISTRATION FORM ================= -->
+<section id="register">
+    <h2>Conference Registration Form</h2>
+
+    <div class="container">
+    <form id="registrationForm">
+            <label>Full Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Password</label>
+            <input type="password" id="regPassword" minlength="6" required> <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" minlength="6" required>
+
+            <label>Gender</label><br>
+            <input type="radio" name="gender" value="Male" required> Male
+           <input type="radio" name="gender" value="Female"> Female
+           <input type="radio" name="gender" value="Other"> Other
+            <br><br>
+
+            <label>State</label>
+             <select id="state" required>
+            <option value="">Select State</option>
+            </select>
+
+           <label>District</label>
+           <select id="district" required>
+           <option value="">Select District</option>
+           </select>
+
+           <label>Conference Name</label>
+           <input type="text" id="conference" required>
+
+            <label>College Details</label>
+            <textarea rows="3"></textarea>
+
+            <input type="checkbox" required> I agree to the Terms & Conditions
+            <br><br>
+
+            <button class="btn-primary">Register</button>
+            <button type="reset" class="btn-secondary">Reset</button>
+        </form>
+    </div>
+</section>
+
+
+
+<!-- ================= LOGIN ================= -->
+<section id="login">
+    <h2>User Login</h2>
+    <div class="container">
+        <form>
+        <label>Email</label>
+       <input type="email" id="loginEmail" required> 
+       <label>Password</label>
+        <input type="password" id="loginPassword" required>    
+
+            <button class="btn-primary">Login</button>
+        </form>
+    </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="container">
+        <p><strong>Email:</strong> conference2026@gmail.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Address:</strong> Chennai Trade Centre, Tamil Nadu, India</p>
+
+        <h3>Send Message</h3>
+
+        <form id="contactForm">
+            <label>Name</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Message</label>
+            <textarea rows="4" required></textarea>
+
+            <button class="btn-primary">Send Message</button>
+        </form>
+    </div>
+</section>
+
+
+<section id="certificate">
+    <h2>Generate Certificate</h2>
+
+    <div class="container">
+        <label>Name</label>
+        <input type="text" id="certName" placeholder="Enter your name">
+
+        <label>Event</label>
+        <input type="text" id="certEvent" placeholder="Event name">
+
+        <button class="btn-primary" onclick="generateCertificate()">Generate</button>
+        <button class="btn-secondary" onclick="downloadPDF()">Download PDF</button>
+    </div>
+
+    <!-- Certificate Preview -->
+    <div id="certificatePreview" class="certificate-box">
+        <h1>Certificate of Participation</h1>
+        <p>This is to certify that</p>
+        <h2 id="previewName">Your Name</h2>
+        <p>has successfully participated in</p>
+        <h3 id="previewEvent">Event Name</h3>
+        <p id="previewDate"></p>
+    </div>
+</section>
+
+
+<!-- ADD THIS BELOW -->
+<section id="chat">
+    <h2>Live Q&A Chat</h2>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <input type="text" id="chatInput" placeholder="Ask a question...">
+    <button onclick="sendMessage()">Send</button>
+</section>
+
+
+<section id="admin">
+    <h2>Admin Dashboard</h2>
+    <div class="admin-cards">
+        <div class="admin-card"><h3>Participants</h3><p>250+</p></div>
+        <div class="admin-card"><h3>Speakers</h3><p>12</p></div>
+        <div class="admin-card"><h3>Events</h3><p>8</p></div>
+    </div>
+
+    <button class="btn-primary" onclick="loadParticipants()">View All Participants</button>
+
+    <div id="participantListSection" style="margin-top: 20px; display:none;">
+        <h3>Registered Participants</h3>
+        <table id="participantTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Conference</th>
+                    <th>State</th>
+                </tr>
+            </thead>
+            <tbody id="participantTableBody">
+                </tbody>
+        </table>
+    </div>
+</section>
+
+    <!-- ✅ ADD HERE -->
+    <button class="btn-primary" onclick="showCertificate()">
+        Generate Certificate (Admin Only)
+    </button>
+
+</section>
+
+<footer>
+© 2026 Conference Management Website
+</footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://unpkg.com/scrollreveal"></script>
+
+<script>
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+    if(document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+}
+
+// Apply saved theme on load
+if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+}
+
+window.addEventListener("load", function(){
+
+    let savedReminder = localStorage.getItem("reminder");
+
+    if(savedReminder){
+        setTimeout(() => {
+            showNotification(savedReminder);
+        }, 3000);
+    }
+});
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+    window.onload = function () {
+    setTimeout(() => {
+        document.getElementById("splashScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+    }, 2000);
+};
+
+
+
+  let count = 0;
+
+  function toggleNotifications(){
+      let panel = document.getElementById("notificationPanel");
+
+      if(panel.style.display === "block"){
+        panel.style.display = "none";
+      }else{
+          panel.style.display = "block";
+      }
+ }
+
+function addNotification(){
+
+    count++;
+
+    document.getElementById("count").innerText = count;
+
+    let list = document.getElementById("notificationList");
+
+    let item = document.createElement("li");
+
+    item.innerText = "New participant registered";
+
+    list.prepend(item);
+}
+
+
+
+function addEvent(){
+
+let eventName = document.getElementById("eventName").value;
+let eventTime = document.getElementById("eventTime").value;
+let speakerName = document.getElementById("speakerName").value;
+
+if(eventName=="" || eventTime=="" || speakerName==""){
+    alert("Please fill all fields");
+    return;
+}
+
+// 👉 Add row to TABLE instead of UL
+let table = document.getElementById("eventTable");
+
+// insert new row at end
+let row = table.insertRow();
+
+// insert 3 cells
+let cell1 = row.insertCell(0);
+let cell2 = row.insertCell(1);
+let cell3 = row.insertCell(2);
+let cell4 = row.insertCell(3);
+
+// add data
+cell1.innerText = eventName;
+cell2.innerText = speakerName;
+cell3.innerText = eventTime;
+
+cell4.innerHTML = "<button onclick='deleteRow(this)'>Delete</button>";
+
+document.getElementById("eventTable").scrollIntoView({
+    behavior: "smooth"
+});
+
+/* Add notification */
+
+count++;
+document.getElementById("count").innerText = count;
+
+let list = document.getElementById("notificationList");
+
+let item = document.createElement("li");
+
+item.innerText = "📢 New Event Added: " + eventName;
+
+list.prepend(item);
+
+/* Clear inputs */
+
+document.getElementById("eventName").value="";
+document.getElementById("eventTime").value="";
+document.getElementById("speakerName").value="";
+
+document.getElementById("eventTable").scrollIntoView({
+    behavior: "smooth"
+});
+
+}
+
+function deleteRow(btn){
+    let row = btn.parentNode.parentNode;
+    row.remove();
+}
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    alert("✅ Message sent successfully! We will contact you soon.");
+
+    this.reset();
+});
+
+async function loadParticipants() {
+    try {
+        const res = await fetch("http://localhost:5000/api/participants");
+        const data = await res.json();
+
+        const tableBody = document.getElementById("participantTableBody");
+        const listSection = document.getElementById("participantListSection");
+        const countDisplay = document.getElementById("participantCount");
+
+        // Clear existing rows
+        tableBody.innerHTML = "";
+
+        // Update count
+        countDisplay.innerText = data.length;
+
+        // Loop through data and create rows
+        data.forEach(p => {
+            let row = `<tr>
+                <td>${p.name}</td>
+                <td>${p.email}</td>
+                <td>${p.conference || 'N/A'}</td>
+                <td>${p.state || 'N/A'}</td>
+            </tr>`;
+            tableBody.innerHTML += row;
+        });
+
+        // Show the section
+        listSection.style.display = "block";
+        listSection.scrollIntoView({ behavior: "smooth" });
+
+    } catch (err) {
+        alert("❌ Error fetching participants list");
+        console.error(err);
+    }
+}
+
+
+
+
+// FIX 2: JS works correctly now
+// --- 1. REGISTRATION LOGIC ---
+document.getElementById("registrationForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const pass = document.getElementById("regPassword")?.value;
+    const confirmPass = document.getElementById("confirmPassword")?.value;
+
+    if (pass !== confirmPass) {
+        return alert("Passwords do not match! ❌");
+    }
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: pass, 
+        gender: document.querySelector('input[name="gender"]:checked')?.value,
+        state: document.getElementById("state").value,
+        district: document.getElementById("district").value,
+        conference: document.getElementById("conference").value
+    };
+
+    try {
+        const res = await fetch("http://localhost:5000/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const msg = await res.text();
+        alert(msg);
+        if (res.ok) this.reset();
+    } catch (err) {
+        alert("❌ Error connecting to server");
+    }
+});
+
+// --- 2. LOGIN LOGIC (Keep this SEPARATE) ---
+document.querySelector("#login form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    
+    // Make sure these IDs match your HTML inputs
+    const emailInput = document.querySelector('#login input[type="email"]');
+    const passwordInput = document.querySelector('#login input[type="password"]');
+
+    try {
+        const res = await fetch("http://localhost:5000/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ 
+                email: emailInput.value, 
+                password: passwordInput.value 
+            })
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+            alert("Login Successful! ✅");
+            localStorage.setItem("token", result.token);
+            window.location.hash = "#admin"; 
+        } else {
+            alert(result.message || "Login Failed ❌");
+        }
+    } catch (err) {
+        alert("❌ Server connection error");
+    }
+});
+
+
+const stateDistricts = {
+ "Tamil Nadu":["Chennai","Coimbatore","Madurai","Salem","Trichy","Erode","Tirunelveli","Thoothukudi"],
+ "Kerala":["Thiruvananthapuram","Kollam","Alappuzha","Kottayam","Ernakulam","Thrissur","Palakkad","Kozhikode","Kannur","Kasaragod"],
+ "Karnataka":["Bengaluru Urban","Bengaluru Rural","Mysuru","Mandya","Tumakuru","Hassan","Shivamogga","Udupi","Dakshina Kannada"],
+ "Andhra Pradesh":["Visakhapatnam","Vijayawada","Guntur","Nellore","Kurnool","Anantapur","Chittoor"],
+ "Telangana":["Hyderabad","Warangal","Karimnagar","Khammam","Nizamabad","Mahabubnagar"],
+ "Maharashtra":["Mumbai","Pune","Nagpur","Nashik","Aurangabad","Solapur","Kolhapur"],
+ "Delhi":["Central Delhi","East Delhi","West Delhi","North Delhi","South Delhi"]
+};
+const stateSelect = document.getElementById("state");
+const districtSelect = document.getElementById("district");
+
+/* Load states */
+for (let state in stateDistricts) {
+    let opt = document.createElement("option");
+    opt.value = state;
+    opt.textContent = state;
+    stateSelect.appendChild(opt);
+}
+stateSelect.addEventListener("change", function() {
+    districtSelect.innerHTML = "<option value=''>Select District</option>";
+    stateDistricts[this.value]?.forEach(d => {
+        let opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        districtSelect.appendChild(opt);
+    });
+});
+
+
+
+function registerParticipant(){
+
+let name = document.getElementById("participantName").value;
+
+if(name === ""){
+alert("Please enter your name");
+return;
+}
+let text = "Welcome to International Tech Conference 2026 🚀";
+let i = 0;
+
+function typeEffect(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+    }
+}
+typeEffect();
+
+}
+
+if (typeof particlesJS !== "undefined") {
+    particlesJS("particles-js", {
+        particles: {
+            number: { value: 80 },
+            size: { value: 3 },
+            move: { speed: 2 },
+            line_linked: { enable: true }
+        }
+    });
+}
+
+
+if (typeof ScrollReveal !== "undefined") {
+    ScrollReveal().reveal('section', {
+        delay: 200,
+        distance: '50px',
+        origin: 'bottom',
+        duration: 800
+    });
+}
+
+function sendMessage(){
+
+    let input = document.getElementById("chatInput");
+    let message = input.value;
+
+    if(message.trim() === "") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    // user message
+    let userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = message;
+    chatBox.appendChild(userMsg);
+
+    // bot reply
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+
+    if(message.toLowerCase().includes("time")){
+        botMsg.innerText = "🕒 Events start from 10:00 AM.";
+    }
+    else if(message.toLowerCase().includes("venue")){
+        botMsg.innerText = "📍 Chennai Trade Centre.";
+    }
+    else{
+        botMsg.innerText = "✅ Your question has been received!";
+    }
+
+    setTimeout(() => {
+        chatBox.appendChild(botMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+
+let chatInput = document.getElementById("chatInput");
+if(chatInput){
+    chatInput.addEventListener("keypress", function(e){
+        if(e.key === "Enter"){
+            sendMessage();
+        }
+    });
+}
+
+function generateCertificate(){
+
+    let name = document.getElementById("certName").value;
+    let event = document.getElementById("certEvent").value;
+
+    if(name === "" || event === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("previewName").innerText = name;
+    document.getElementById("previewEvent").innerText = event;
+
+    let today = new Date().toLocaleDateString();
+    document.getElementById("previewDate").innerText = "Date: " + today;
+}
+
+
+function downloadPDF(){
+
+    let element = document.getElementById("certificatePreview");
+
+    element.style.background = "white";   // 🔥 IMPORTANT FIX
+
+    let opt = {
+        margin: 0.5,
+        filename: 'certificate.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' }
+    };
+
+    html2pdf().set(opt).from(element).save();
+}
+
+});
+
+
+
+function showCertificate(){
+    let cert = document.getElementById("certificate");
+
+    cert.style.display = "block";
+
+    // 🔥 FORCE visibility
+    cert.style.opacity = "1";
+    cert.style.visibility = "visible";
+    cert.style.background = "#ffffff";
+
+    // 🔥 scroll properly
+    setTimeout(() => {
+        cert.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+}
+
+
+function remindMe(){
+
+    let eventText = document.getElementById("nextEvent").innerText;
+
+    if(eventText === "Next Event: Loading..."){
+        alert("Please click 'Show Next Event' first!");
+        return;
+    }
+
+    // save reminder
+    localStorage.setItem("reminder", eventText);
+
+    alert("⏰ Reminder set! You will be notified in 10 seconds (demo)");
+
+    // simulate reminder (10 sec)
+    setTimeout(() => {
+        showNotification(eventText);
+    }, 10000);
+}
+
+
+function showNotification(message){
+
+    let notification = document.createElement("div");
+
+    notification.innerText = "🔔 Reminder: " + message;
+
+    notification.style.position = "fixed";
+    notification.style.bottom = "20px";
+    notification.style.right = "20px";
+    notification.style.background = "#003366";
+    notification.style.color = "white";
+    notification.style.padding = "15px";
+    notification.style.borderRadius = "10px";
+    notification.style.boxShadow = "0 0 10px black";
+    notification.style.zIndex = "9999";
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+
+</script>
+
+</body>
+</html>
